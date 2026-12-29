@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
+
+/* Brand: banco (ink), ochre, earth, cotton */
+:root {
+  --vp-c-bg: #fdfaf4;
+  --vp-c-bg-alt: #f6eedf;
+  --vp-c-brand-1: #8f4318;
+  --vp-c-brand-2: #a4501c;
+  --vp-c-brand-3: #a4501c;
+  --vp-c-brand-soft: rgba(233, 162, 59, 0.18);
+}
+.dark {
+  --vp-c-bg: #17120e;
+  --vp-c-bg-alt: #120e0b;
+  --vp-c-brand-1: #e9a23b;
+  --vp-c-brand-2: #f0b45a;
+  --vp-c-brand-3: #a4501c;
+}
+h1, h2, h3, .VPHero .name, .VPHero .text {
+  font-family: "Space Grotesk", var(--vp-font-family-base);
+  letter-spacing: -0.02em;
+}
+/* The bogolan line under the hero is the one decoration. */
+.VPHomeHero::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin-top: 24px;
+  background: conic-gradient(from 135deg at 50% 0, #e9a23b 90deg, transparent 0) 0 0 / 24px 12px repeat-x;
+}

@@ -1,0 +1,8 @@
+{ "name": "aspec", "scopeName": "source.aspec", "patterns": [
+  { "match": "//.*$", "name": "comment.line" },
+  { "match": "\"(\\\\.|[^\"\\\\])*\"", "name": "string.quoted.double" },
+  { "match": "@[A-Za-z_][\\w.#]*", "name": "entity.name.function" },
+  { "match": "\\$edition|\\b(namespace|use|apply|metadata|structure|union|list|map|enum|operation|service|string|integer|long|float|double|boolean|timestamp|blob|document)\\b", "name": "keyword.control" },
+  { "match": "\\b[A-Z]\\w*\\b", "name": "entity.name.type" },
+  { "match": "\\b\\d+\\b", "name": "constant.numeric" }
+] }
