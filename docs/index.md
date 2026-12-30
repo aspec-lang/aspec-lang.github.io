@@ -6,7 +6,7 @@ hero:
   tagline: One model for your data, rules and operations. Add HTTP or RPC on top without rewriting it.
   image: { src: /logo.svg, alt: Aspec }
   actions:
-    - { theme: brand, text: Get started, link: /guide/getting-started }
+    - { theme: brand, text: Get started, link: /guide/introduction }
     - { theme: alt, text: Read the language, link: /guide/language }
 features:
   - { title: Meaning first, details: "The core says what things are: required, idempotent, sensitive. No protocol inside." }

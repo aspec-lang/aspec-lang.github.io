@@ -1,55 +1,114 @@
 # The language
 
-## Files and names
+## A file
 
-A file starts with an edition and a namespace. A shape's full name is `namespace#Name`. Import a shape or a trait from another namespace with `use`.
+The order matters:
 
 ```aspec
-$edition: "2026"
-namespace shop.orders
-
-use shop.catalog#Product
+$edition: "2026"              // 1. language version
+metadata owner = "team-shop"  // 2. optional notes about the model
+namespace shop.orders         // 3. required
+use shop.catalog#ProductId    // 4. imports
+                              // 5. shapes and apply
 ```
 
-## Shapes
+Comments are `// line` or `/* block */`.
 
-| Keyword | What it is |
+## Names
+
+A shape's full name is `namespace#Name`. A member is `namespace#Name$member`. Inside the same namespace, `Name` is enough, even across files.
+
+## Built-in types
+
+No import needed.
+
+| Type | Value |
 |---|---|
-| `structure` | named fields |
-| `union` | exactly one of several fields |
-| `list`, `map` | collections |
-| `enum` | a fixed set of values |
-| `operation` | an action with `input`, `output`, `errors` |
-| `service` | a versioned group of operations |
+| `String`, `Boolean` | text, true or false |
+| `Integer`, `Long` | 32 and 64 bit whole numbers |
+| `Float`, `Double` | floating point numbers |
+| `Decimal` | exact number stored as text. Use it for money |
+| `Timestamp`, `Date`, `Duration` | an instant, `2026-12-27`, `PT30S` |
+| `Uuid`, `Email`, `Uri` | formatted text |
+| `Blob`, `Document` | bytes, any JSON-like value |
+| `StringList`, `StringMap` | ready-made collections |
 
-Simple types such as `String`, `Integer`, `Boolean`, `Timestamp` and `Uuid` are always available.
-
-## Traits
-
-A trait adds information to what follows it.
+## Your own shapes
 
 ```aspec
+@pattern("^[A-Z]{3}-[0-9]+$")
+string ProductCode
+
+enum Status {
+    DRAFT = "draft"
+    ACTIVE = "active"
+}
+
 structure Product {
     @required
     id: Uuid
 
-    @length(max: 80)
-    title: String
+    @required
+    code: ProductCode
+
+    status: Status
+}
+
+list Products {
+    member: Product
+}
+
+map Stock {
+    key: String
+    value: Integer
+}
+
+union Payment {
+    card: String
+    phone: String
 }
 ```
 
-## Errors
+A `union` holds exactly one of its members.
+
+## Reuse a member
+
+`Structure$member` takes the type and the traits of an existing member.
 
 ```aspec
-@error(category: "notFound", code: "PRODUCT_NOT_FOUND")
-structure ProductNotFound {
-    @required
-    productId: Uuid
-}
-
-operation GetProduct {
-    errors: [ProductNotFound]
+structure ProductRef {
+    id: Product$id
 }
 ```
 
-`category` says what kind of failure it is. Each protocol derives its own status from it.
+`id` is a `Uuid` and is `@required`, like the original. `@field` is copied too. A trait you write locally wins. Some traits describe one specific use and are not copied, such as `@httpPath` or `@identifier`.
+
+## Operations and services
+
+```aspec
+operation GetProduct {
+    input := {
+        @required
+        id: Uuid
+    }
+    output: Product
+    errors: [ProductNotFound]
+}
+
+service CatalogService {
+    version: "2026-01-01"
+    operations: [GetProduct]
+}
+```
+
+`input := { }` declares the structure in place. It is named `GetProductInput`. You can also write `input: MyStructure`.
+
+## Add a trait from outside
+
+```aspec
+apply Product$code @documentation("Printed on the label")
+```
+
+## Visibility
+
+`@private` shapes cannot be used from another namespace.
